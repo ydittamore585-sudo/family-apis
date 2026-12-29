@@ -1,0 +1,4 @@
+data/
+*.log
+*-api-key.txt
+*-data.json

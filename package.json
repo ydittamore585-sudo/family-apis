@@ -1,0 +1,9 @@
+{
+  "name": "family-apis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gather + Volleyball + BookedUp APIs in one cloud service (zero dependencies)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.mjs" },
+  "engines": { "node": ">=18" }
+}

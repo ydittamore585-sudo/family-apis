@@ -1,0 +1,25 @@
+# One Starter service + 1 GB persistent disk hosts all three APIs.
+# Free plan has NO persistent disk (data resets) — do not downgrade to free.
+# Cost: $7/mo Starter (0.5 CPU / 512 MB, always on) + $0.25/mo for 1 GB disk.
+services:
+  - type: web
+    name: family-apis
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: echo "no build — zero dependencies"
+    startCommand: node server.js
+    healthCheckPath: /health
+    disk:
+      name: family-apis-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: GATHER_API_KEY
+        generateValue: true
+      - key: VOLLEYBALL_API_KEY
+        generateValue: true
+      - key: BOOKEDUP_API_KEY
+        generateValue: true
